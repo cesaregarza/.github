@@ -22,6 +22,11 @@ capabilities from the credential broker.
 - `actions/fetch-broker-credentials` - request a GitHub OIDC token, call the
   credential broker capability endpoint, mask returned values, and optionally
   export them to later shell steps.
+- `actions/agent-workloads-identity-digest-drift-gate` - verify deployment
+  `agent-workloads` release pins match broker-scoped workload identity token
+  claims.
+- `actions/agent-control-plane-registry-compat-gate` - validate deployment
+  registry overlays against the deployment-pinned `agent-platform` revision.
 - `actions/compute-next-version` - read `.version`, inspect the latest GitHub
   release, and output the next patch version.
 - `actions/setup-docr-buildx` - configure Docker Buildx and log in to
@@ -43,7 +48,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: cesaregarza/.github/actions/fetch-broker-credentials@main
+      - uses: cesaregarza/.github/actions/fetch-broker-credentials@<pinned-sha>
         with:
           broker-url: https://credentials.garz.ai
           audience: https://credentials.garz.ai/v1
