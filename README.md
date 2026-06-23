@@ -14,8 +14,8 @@ capabilities from the credential broker.
 - `.github/workflows/claude.yml` - standard Claude Code mention workflow.
 - `.github/workflows/claude-code-review.yml` - standard Claude PR review workflow.
 - `.github/workflows/python-uv-ci.yml` - small uv + pytest CI workflow.
-- `.github/workflows/update-splattop-config-images.yml` - update image tags in
-  `cesaregarza/SplatTopConfig` and open a PR.
+- `.github/workflows/update-garzaicluster-images.yml` - update image tags in
+  `cesaregarza/GarzAICluster` and open a PR.
 
 ## Composite Actions
 
