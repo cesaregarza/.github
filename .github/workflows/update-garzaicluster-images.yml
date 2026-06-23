@@ -1,4 +1,4 @@
-name: Update SplatTopConfig Image Tags
+name: Update GarzAICluster Image Tags
 
 on:
   workflow_call:
@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       values_files_json:
-        description: JSON array of values files in SplatTopConfig.
+        description: JSON array of values files in GarzAICluster.
         required: true
         type: string
       components_json:
@@ -58,7 +58,7 @@ jobs:
       - name: Checkout config repository
         uses: actions/checkout@v5
         with:
-          repository: cesaregarza/SplatTopConfig
+          repository: cesaregarza/GarzAICluster
           token: ${{ secrets.CONFIG_REPO_TOKEN }}
           path: config-repo
           ref: main
@@ -83,7 +83,7 @@ jobs:
           git config user.email "$BOT_EMAIL"
           git checkout -b "$BRANCH"
 
-          python3 - <<'PY' > /tmp/splattop-config-values-files
+          python3 - <<'PY' > /tmp/garzaicluster-values-files
           import json
           import os
           import subprocess
@@ -115,7 +115,7 @@ jobs:
               print(values_file)
           PY
 
-          xargs -r git add < /tmp/splattop-config-values-files
+          xargs -r git add < /tmp/garzaicluster-values-files
           if git diff --cached --quiet; then
             echo "skip_pr=true" >> "$GITHUB_OUTPUT"
             echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
